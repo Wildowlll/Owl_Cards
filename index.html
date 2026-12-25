@@ -84,7 +84,7 @@ main{flex:1;display:flex;flex-direction:column;background:
 .card.T img{height:112cqw}.card.T .plate{top:118.5cqw;height:17cqw;font-size:9.4cqw;flex-wrap:nowrap;white-space:nowrap}.card.T .rk{position:static;font-size:7.5cqw}
 .card.T.U .rk{position:absolute;right:0;top:-12.5cqw}
 .card.F img{left:0;top:0;width:100cqw;height:100%;border-radius:0}
-.card.F .plate{top:auto;bottom:5cqw;left:5cqw;right:5cqw;height:17cqw;padding:0 3.5cqw;font-size:8.8cqw;border-radius:4cqw;background:#fffaf2ea;color:#2f2940;white-space:nowrap}.card.F .rk{position:static;font-size:7.5cqw}
+.card.F .plate{top:auto;bottom:5cqw;left:5cqw;right:5cqw;height:17cqw;padding:0 3.5cqw;font-size:8.8cqw;border-radius:4cqw;background:#fffaf2ea;color:#2f2940;white-space:nowrap}.card.F .rk{position:absolute;left:0;right:auto;top:-13cqw;font-size:8cqw;border:.9cqw solid var(--ed)}
 .T .txt,.F .txt{display:none}
 .F::after{content:"";position:absolute;z-index:1;inset:0;border-radius:inherit;border:2.8cqw solid var(--ed);pointer-events:none}
 .F.U::after{border:0;padding:3.4cqw;background:var(--rb);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
@@ -353,30 +353,55 @@ const RARES=`301|흰올빼미|눈밭에서 숨바꼭질하면 아무도 못 찾�
 323|그믐부엉이|달이 없는 밤에만 산책한다.
 324|솜털올빼미|아직 솜털이다. 다 크면 무서워질 예정.`.split('\n').map(l=>l.split('|'));
 // 다른 새들: 번호|등급|이름|설명. 그림은 img/b번호.webp
-const BIRDS=`401|SR|까마귀 암살자|단검은 주로 사과 깎는 데 쓴다.
+const BIRDS=`401|R|까마귀 암살자|단검은 주로 사과 깎는 데 쓴다.
 402|R|앵무 광대|농담을 하면 스스로 먼저 따라 웃는다.
 403|C|참새 탐정|범인보다 과자 부스러기를 먼저 찾는다.
 404|C|갈매기 선장|망원경으로 새우튀김만 찾고 있다.
 405|C|펭귄 학자|추운 도서관을 제일 좋아한다.
-406|SSR|수리 기사단장|깃발을 들고 있으면 바람이 알아서 분다.
+406|R|수리 기사단장|깃발을 들고 있으면 바람이 알아서 분다.
 407|C|파랑새 악사|행복을 노래하는데 음정이 조금 불안하다.
 408|R|벌새 꽃배달부|너무 빨라서 배달 시각이 주문보다 이르다.
-409|SSR|홍학 여왕|한 다리로 서서 회의를 세 시간 한다.
+409|R|홍학 여왕|한 다리로 서서 회의를 세 시간 한다.
 410|C|딱따구리 목수|망치가 있는데 부리로 한다.
 411|C|비둘기 집배원|길은 다 외우는데 자기 집을 자주 까먹는다.
-412|SSR|두루미 무녀|종이학을 접으면 어쩐지 쑥스럽다.
-413|SR|까마귀 마녀|물약 이름표를 전부 까맣게 써서 못 읽는다.
+412|R|두루미 무녀|종이학을 접으면 어쩐지 쑥스럽다.
+413|R|까마귀 마녀|물약 이름표를 전부 까맣게 써서 못 읽는다.
 414|R|왕관앵무 가수|앙코르를 안 해도 앙코르를 한다.
 415|C|물총새 낚시꾼|낚싯대는 장식이고 직접 뛰어든다.
 416|C|설원 부엉이|고글을 쓰면 눈보라도 두렵지 않다. 벗으면 춥다.
 417|C|키위 탐험가|날지 못하니까 전부 걸어서 간다.
-418|UR|공작 폐하|꽁지깃을 펴는 데 십 분, 접는 데 한 시간.
+418|R|공작 폐하|꽁지깃을 펴는 데 십 분, 접는 데 한 시간.
 419|R|따오기 파티시에|생크림을 저을 때만 눈빛이 달라진다.
 420|R|은행나무 수도승|명상 중이다. 자는 게 아니다.
-421|SR|수정 예언자|내일 날씨만은 확실히 맞힌다.
+421|R|수정 예언자|내일 날씨만은 확실히 맞힌다.
 422|R|제비 비행사|편지를 물고 있어서 대답을 못 한다.
 423|C|투칸 여행가|사진 천 장 중 구백 장이 부리다.
-424|SR|까치 시계공|반짝이는 시계만 고쳐 준다.`.split('\n').map(l=>l.split('|'));
+424|R|까치 시계공|반짝이는 시계만 고쳐 준다.`.split('\n').map(l=>l.split('|'));
+// 다른 새들의 의인화: 번호|등급|이름|설명. 그림은 img/s번호.webp
+const FOLK=`401|SSR|그림자 깃의 암살자|일이 끝나면 꼭 사과를 깎아 나눠 준다.
+402|SSR|무지개 광대|웃기는 건 자신 있는데 웃음을 참는 건 못 한다.
+403|SR|갈색 코트의 탐정|단서보다 커피 자국을 더 많이 남긴다.
+404|SR|하얀 항구의 선장|지도 없이도 간식 가게는 찾아간다.
+405|SR|밤샘하는 장학생|도서관 불은 늘 이 사람이 끈다.
+406|UR|백익의 기사단장|깃발을 든 사람보다 먼저 앞으로 나간다.
+407|SR|푸른 숲의 악사|눈을 감고 연주해야 음이 안 틀린다.
+408|SR|꽃바람 배달부|꽃보다 먼저 도착해서 꽃을 기다린다.
+409|SSR|분홍 깃의 폐하|한 다리로 서 있는 건 습관이다.
+410|SR|붉은 머리 목수|못 하나에 망치질은 딱 한 번.
+411|SR|새벽의 집배원|편지 내용은 안 봐도 표정을 보면 안다.
+412|SSR|달밤의 신관|접은 종이학이 벌써 구백아흔아홉 마리.
+413|SSR|검은 깃의 마법사|물약은 전부 포도 맛으로 통일했다.
+414|SR|무대 위의 스타|앙코르를 본 공연보다 길게 한다.
+415|SR|파도 위의 낚시꾼|놓친 물고기 크기가 해마다 커진다.
+416|SR|설산의 탐험대장|춥냐고 물으면 절대 아니라고 한다.
+417|SR|등불 든 여행자|길을 잃은 게 아니라 산책 중이라고 한다.
+418|UR|공작 깃의 황제|거울 앞을 그냥 지나친 적이 없다.
+419|SR|생크림 파티시에|케이크를 자를 때만 손이 떨린다.
+420|SSR|은행나무 수도사|기도 중에 말을 걸면 한쪽 눈만 뜬다.
+421|SSR|보랏빛 예언자|내일 일은 알지만 점심 메뉴는 못 정한다.
+422|SR|하늘길 비행사|급한 편지일수록 콧노래가 커진다.
+423|SR|한여름의 사진가|셔터 소리보다 웃음소리가 먼저 난다.
+424|SSR|회중시계의 마술사|약속 시간에 정확히 일 분 늦게 나타난다.`.split('\n').map(l=>l.split('|'));
 /* 팩: c = 캐릭터 번호(부엉이와 의인화가 같이 나온다), r = R급 부엉이 번호 */
 const HIT=[['UR',.02],['SSR',.05],['SR',.22],['R',.71]],HIT_GOLD=[['UR',.06],['SSR',.19],['SR',.75]];
 const PACKS=[
@@ -384,10 +409,10 @@ const PACKS=[
  {id:'garden',col:'#8f4a63',name:'장미 정원 팩',t:'귀공자와 기사, 정원의 공작',cost:1000,hit:HIT,holo:.15,god:.01,c:['04','07','11','203','205','209'],r:['303','304','309','310','315','322']},
  {id:'alley',col:'#3f7d66',name:'골목길 모험 팩',t:'요원과 괴도, 솜씨 좋은 이웃들',cost:1000,hit:HIT,holo:.15,god:.01,c:['08','204','207','208','210','211'],r:['302','307','314','317','318','319']},
  {id:'frost',col:'#4d7796',name:'꿈과 서리 팩',t:'성자와 악마, 얼음과 대천사',cost:1000,hit:HIT,holo:.15,god:.01,c:['02','05','09','10','12','212'],r:['301','306','312','313','320','324']},
- {id:'bird',col:'#2f7f7c',name:'깃털 유랑단 팩',t:'세상 곳곳에서 날아온 다른 새들',cost:1000,hit:HIT,holo:.15,god:.01,c:[],r:[],b:BIRDS.map(b=>b[0])},
+ {id:'bird',col:'#2f7f7c',name:'깃털 유랑단 팩',t:'황제와 기사단장, 세상 곳곳의 새들',cost:1000,hit:HIT,holo:.15,god:.01,c:[],r:[],b:BIRDS.map(b=>b[0])},
  {id:'gold',col:'#6a2630',name:'황금 봉인 팩',t:'모든 캐릭터가 나오고 마지막 장은 SR 이상',cost:3000,hit:HIT_GOLD,holo:.4,god:.02,c:OWLS.map(o=>o[0]),r:RARES.map(o=>o[0]),b:BIRDS.map(b=>b[0])}];
 // 팩 안에서 등급별로 나올 수 있는 카드
-const poolOf=(p,rk)=>[...(rk==='C'?p.c.map(n=>'c'+n):rk==='R'?p.r.map(n=>'r'+n):p.c.map(n=>'s'+n)),...(p.b||[]).map(n=>'b'+n)].filter(id=>CARDS[id].rk===rk);
+const poolOf=(p,rk)=>[...(rk==='C'?p.c.map(n=>'c'+n):rk==='R'?p.r.map(n=>'r'+n):p.c.map(n=>'s'+n)),...(p.b||[]).flatMap(n=>['b'+n,'s'+n])].filter(id=>CARDS[id].rk===rk);
 const allOf=p=>['C','R','SR','SSR','UR'].flatMap(k=>poolOf(p,k));
 // 강화: 레벨마다 홀로 +4%p, SR 이상 확률 1.15배씩, 갓팩 0.5배씩
 const UPG=[5000,15000,40000,100000],lvOf=p=>S.lv[p.id]||1;
@@ -404,8 +429,10 @@ OWLS.forEach(([n,a,t])=>add('u'+n,'u',{name:a,rk:'U',img:'c'+n,t}));
 OWLS.forEach(([n,,,rk,b,t])=>add('h'+n,'u',{name:b,rk,img:'s'+n,t,holo:true})); // 의인화의 홀로
 RARES.forEach(([n,a,t])=>{add('r'+n,'r',{name:a,rk:'R',img:'r'+n,t});add('q'+n,'u',{name:a,rk:'R',img:'r'+n,t,holo:true})});
 BIRDS.forEach(([n,rk,a,t])=>{add('b'+n,'b',{name:a,rk,img:'b'+n,t});add('p'+n,'u',{name:a,rk,img:'b'+n,t,holo:true})});
+FOLK.forEach(([n,rk,a,t])=>add('s'+n,'s',{name:a,rk,img:'s'+n,t}));
+FOLK.forEach(([n,rk,a,t])=>add('h'+n,'u',{name:a,rk,img:'s'+n,t,holo:true}));
 const HOLO_ID={c:'u',s:'h',r:'q',b:'p'},holoOf=id=>HOLO_ID[id[0]]+id.slice(1);
-const goalOf=(p,l)=>p.k==='u'&&(l===2||l===3)?[p.sHalf,p.sFull]:[p.half,p.full];
+const goalOf=(p,l)=>p.k==='u'&&[2,3,8,9].includes(l)?[p.sHalf,p.sFull]:[p.half,p.full];
 const leafIds=(k,l)=>IDS[k].slice(l*12,l*12+12);
 const claimKey=(k,l,t)=>k+(l||'')+t; // 첫 장은 예전 저장과 같은 이름(ch, cf …)
 const chip=c=>c.rk==='U'?'홀로':c.rk+(c.holo?' 홀로':'');
@@ -413,7 +440,7 @@ const chip=c=>c.rk==='U'?'홀로':c.rk+(c.holo?' 홀로':'');
 /* ───────── 저장 ───────── */
 const $=id=>document.getElementById(id),won=n=>n.toLocaleString('ko-KR')+'원';
 const KEY='owlpack-save-v1';
-const fresh=()=>({v:4,lv:{},grading:[],slabs:[],box:null,rev:0,gold:START,inv:{},put:{},pk:'star',claimed:[],gods:0,packs:0,free:0,pending:null});
+const fresh=()=>({v:5,lv:{},grading:[],slabs:[],box:null,rev:0,gold:START,inv:{},put:{},pk:'star',claimed:[],gods:0,packs:0,free:0,pending:null});
 let S=null,ref=null,dbOk=false,busy=false,dirty=false,sound=true;
 try{S=JSON.parse(localStorage.getItem(KEY));sound=localStorage.getItem('owlpack-snd')!=='0'}catch{}
 const hadLocal=!!S;S=S||fresh();
@@ -427,20 +454,26 @@ async function push(){
 let refund=null;
 function migrate(){
  S.lv??={};S.grading??=[];S.slabs??=[];S.box??=null;
- if(S.v>=4)return;
- if(S.v===3){S.v=4;refund=refund||{n:0,g:0};return}
+ if(S.v>=5)return;
+ if(S.v===4){
+  const up=id=>/^[bp](401|406|409|412|413|418|421|424)$/.test(id)?(id[0]==='b'?'s':'h')+id.slice(1):id;let n=0;
+  for(const id in S.inv){const to=up(id);if(to!==id){n+=S.inv[id];S.inv[to]=(S.inv[to]||0)+S.inv[id];delete S.inv[id];if(S.put[id]){S.put[to]=1;delete S.put[id]}}}
+  for(const x of [...S.grading,...S.slabs]){const to=up(x.id);if(to!==x.id){n++;x.id=to}}
+  if(S.pending)S.pending=S.pending.map(up);S.box?.left.forEach(b=>{b.p=b.p.map(up)});
+  S.v=5;refund={...(refund||{n:0,g:0}),up:n};return}
+ if(S.v===3){S.v=4;migrate();return}
  if(S.v===2){S.put={};for(const id in S.inv)if(S.inv[id])S.put[id]=1;S.pk='star';S.v=3;return migrate()} // 이미 모은 카드는 꽂힌 상태로
  let n=0,g=0;
  for(const id in S.inv)if(!CARDS[id]){n+=S.inv[id];g+=S.inv[id]*PRICE[id[0]==='u'?'U':'C'];delete S.inv[id]}
  S.gold+=g;S.claimed=S.claimed.filter(k=>/^[cus][hf]$/.test(k));
  if(S.pending)S.pending=S.pending.map(id=>CARDS[id]?id:id[0]+any());
- S.v=2;migrate();refund={n,g};
+ S.v=2;migrate();refund={...refund,n,g};
 }
 const home=()=>S.pending?'pack':S.box?(S.box.cut?'crate':'box'):'shop';
 let phase='load',view='shop',tab=0,leaf=0,later=null;
 function take(d){S=JSON.parse(JSON.stringify(d));migrate();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
 async function boot(){
- const go=()=>{if(phase==='load'){migrate();phase=home();if(refund){save();if(refund.n)toast(`흐릿한 카드 ${refund.n}장을 빼고 ${won(refund.g)}을 돌려드렸어요`);refund=null}draw()}};
+ const go=()=>{if(phase==='load'){migrate();phase=home();if(refund){save();if(refund.n)toast(`흐릿한 카드 ${refund.n}장을 빼고 ${won(refund.g)}을 돌려드렸어요`);else if(refund.up)toast(`SR 이상 새 카드 ${refund.up}장이 의인화 카드로 바뀌었어요`);refund=null}draw()}};
  if(!window.claude?.use)return go();
  const timer=setTimeout(go,10000);
  let db=null;try{db=await claude.use('db')}catch{}
@@ -545,7 +578,7 @@ function commit(again){
 }
 
 /* ───────── 그리기 ───────── */
-const card=id=>{const c=CARDS[id],k=id[0],sp='sh'.includes(k),bird='bp'.includes(k);
+const card=id=>{const c=CARDS[id],k=id[0],folk='sh'.includes(k)&&id[1]==='4',sp='sh'.includes(k)&&!folk,bird=folk||'bp'.includes(k);
  const cls=sp?'S'+(c.holo?' H':''):(bird?(c.rk==='C'||c.rk==='R'?'T ':'F '):'')+(c.holo?'U':'');
  return `<div class="card ${c.rk} ${cls}"><img src="img/${c.img}.webp" alt="" draggable="false"><div class="foil"></div>${sp?'<div class="bar"></div>':''}<div class="plate"><span>${c.name}</span><span class="rk">${chip(c)}</span></div><div class="txt">${c.t}</div></div>`};
 const slab=(x,seal='')=>`<div class="slab g${Math.max(6,x.g)}"><div class="tag"><span>${CARDS[x.id].name}<br>${gradeName(x.g)}</span><b>${x.g}</b>${seal}</div>${card(x.id)}</div>`;
