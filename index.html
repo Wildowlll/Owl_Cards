@@ -46,7 +46,7 @@ main{flex:1;display:flex;flex-direction:column;background:
     <button id="navShop">카드깡</button>
     <button id="navBinder">바인더</button>
     <button id="navLab">감정소</button>
-    <button id="navGame">사천성</button>
+    <button id="navGame">놀이터</button>
     <button id="navInfo">설정</button>
   </nav>
 </header>
@@ -278,6 +278,40 @@ main{flex:1;display:flex;flex-direction:column;background:
 #veil{position:absolute;inset:0;z-index:8;display:grid;place-content:center;gap:10px;justify-items:center;background:#282139ee;border-radius:14px;padding:14px;font:400 19px/1.4 Jua,sans-serif}
 #veil b{font-weight:400;font-size:32px;line-height:1.1}
 </style>
+<style>
+.modes{display:flex;gap:6px;background:var(--deep);border-radius:14px;padding:5px}.modes button{background:none;color:var(--soft)}.modes button[aria-pressed=true]{background:var(--rose);color:#2a1420}
+/* 덱과 상대 */
+.duel{width:100%;max-width:760px;padding:0 8px;display:grid;gap:14px}
+.deck{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.meter{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap;font:400 19px/1.3 Jua,sans-serif}
+.fig{position:relative;display:block;width:100%;padding:0;background:none;border-radius:8px;min-height:0;text-align:center}
+.fig .at{position:absolute;left:-3px;top:-6px;z-index:4;background:var(--a);color:#fff;border-radius:20px;padding:2px 8px 1px;font:400 13px/1.35 Jua,sans-serif;border:2px solid #fff}
+.st{display:flex;justify-content:center;gap:4px;margin-top:4px;font:400 15px/1.2 Jua,sans-serif;white-space:nowrap}.st span{flex:1;border-radius:7px;padding:3px 0 2px;background:#a43d52;color:#fff}.st span+span{background:#33735d}
+.foes{display:grid;gap:10px}.foes button{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:4px 14px;align-items:center;text-align:left;background:var(--deep);border-radius:14px;padding:10px 14px 10px 10px;color:var(--ink);font-size:20px;line-height:1.25}
+.foes img{width:62px;height:62px;border-radius:12px;object-fit:cover}.foes small{display:block;font:400 14.5px/1.4 "IBM Plex Sans KR",sans-serif;color:var(--soft);word-break:keep-all}.foes em{font-style:normal;background:var(--rose);color:#2a1420;border-radius:10px;padding:7px 14px;font-size:17px}
+.foes button:disabled img{filter:brightness(0) opacity(.5)}
+.ring{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font:400 15px/1.7 Jua,sans-serif;color:var(--soft)}.ring i{font-style:normal;background:var(--a);color:#fff;border-radius:20px;padding:0 10px}
+/* 대결판 */
+#fight{width:100%;max-width:620px;display:grid;gap:8px;padding:0 6px;user-select:none;-webkit-user-select:none;--w:min(29vw,150px,18.5vh)}
+.side{display:grid;grid-template-columns:repeat(3,var(--w));gap:12px;justify-content:center;min-height:calc(var(--w)*1.6)}
+.side .fig{width:var(--w);transition:transform .22s cubic-bezier(.3,1.4,.5,1),opacity .2s,filter .2s}
+#mine .fig{cursor:grab;touch-action:none}#mine .fig.rest{filter:brightness(.55) saturate(.6)}
+.fig.hold{transition:none!important;z-index:20}.fig.sel{outline:4px solid #f0c777;outline-offset:3px}
+.fig.aim{outline:4px solid var(--rose);outline-offset:3px;transform:scale(1.05)}
+.fig.hurt{animation:hurt .32s}@keyframes hurt{25%{transform:translateX(-9px) rotate(-3deg)}60%{transform:translateX(8px) rotate(3deg)}}
+.fig.dead{transform:scale(.5) rotate(25deg);opacity:0}
+.fig.enter{animation:enter .35s}@keyframes enter{from{transform:translateY(var(--from,40px));opacity:0}}
+.hpb{height:7px;border-radius:7px;background:#0006;margin-top:4px;overflow:hidden}.hpb i{display:block;height:100%;background:#6fd0a6;transition:width .25s}.hpb i.low{background:var(--rose)}
+.guess{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);z-index:6;background:#2a1420e8;color:#ffe9a8;border-radius:14px;padding:5px 12px;font:400 22px/1.15 Jua,sans-serif;white-space:nowrap;pointer-events:none}
+.dmg{position:absolute;left:50%;top:30%;z-index:9;font:400 44px/1 Jua,sans-serif;color:#fff;text-shadow:0 3px 0 #a43d52,0 0 10px #a43d52;pointer-events:none;animation:dmg .85s forwards;white-space:nowrap}@keyframes dmg{0%{transform:translate(-50%,0) scale(2)}25%{transform:translate(-50%,-6px) scale(1)}70%{opacity:1}to{transform:translate(-50%,-42px);opacity:0}}
+#say{min-height:2.7em;display:grid;place-content:center;font:400 18px/1.35 Jua,sans-serif;color:var(--cream);word-break:keep-all}
+.wait{display:flex;gap:5px;justify-content:center;align-items:center;font:400 15px/1 Jua,sans-serif;color:var(--soft);min-height:18px}.wait i{width:12px;height:17px;border-radius:3px;background:#f0c777}
+#fight .end{position:static;border-radius:14px;min-height:300px}
+#pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:14px 9px;margin-top:12px}#pool .fig[aria-pressed=true]{outline:4px solid #f0c777;outline-offset:2px}#pool .fig:disabled{opacity:.35}
+#dlgDeck{width:min(760px,calc(100vw - 16px));padding:16px}
+.stick{position:sticky;top:-16px;z-index:9;background:var(--deep);padding:8px 0}
+.kinds{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}.kinds button{flex:none;padding:6px 13px;font-size:16px}.kinds button[aria-pressed=true]{background:var(--cream);color:#2f2940}
+</style>
 <section id="arcade" hidden></section>
 <section id="lab" hidden>
   <h2>감정 맡긴 카드</h2>
@@ -303,6 +337,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:7px 4px;text-align:right
 #toast.on{transform:translate(-50%,0);visibility:visible}
 </style>
 <dialog id="dlgCard"><div id="big" class="tilt"></div><h2 id="cName"></h2><p id="cText"></p><p id="cCount"></p><div class="row" id="cActs"></div></dialog>
+<dialog id="dlgDeck"><div class="stick"><div class="meter"><span id="deckT"></span><button id="deckOk" style="background:var(--rose);color:#2a1420">다 골랐어요</button></div><div class="kinds" id="kinds"></div></div><div id="pool"></div><div class="row" id="poolMore"></div></dialog>
 <dialog id="dlgSlab"><h2 id="slabH"></h2><div id="slabBig"></div><p id="slabT"></p><div class="row" id="slabActs"></div></dialog>
 <dialog id="dlgInfo">
   <h2>팩 한 봉지에 5장</h2>
@@ -469,7 +504,7 @@ const chip=c=>c.rk==='U'?'홀로':c.rk+(c.holo?' 홀로':'');
 /* ───────── 저장 ───────── */
 const $=id=>document.getElementById(id),won=n=>n.toLocaleString('ko-KR')+'원';
 const KEY='owlpack-save-v1';
-const fresh=()=>({v:5,lv:{},grading:[],slabs:[],box:null,best:{},rev:0,gold:START,inv:{},put:{},pk:'star',claimed:[],gods:0,packs:0,free:0,pending:null});
+const fresh=()=>({v:5,lv:{},grading:[],slabs:[],box:null,best:{},deck:[],wins:{},gift:[],rev:0,gold:START,inv:{},put:{},pk:'star',claimed:[],gods:0,packs:0,free:0,pending:null});
 let S=null,ref=null,dbOk=false,busy=false,dirty=false,sound=true;
 try{S=JSON.parse(localStorage.getItem(KEY));sound=localStorage.getItem('owlpack-snd')!=='0'}catch{}
 const hadLocal=!!S;S=S||fresh();
@@ -482,7 +517,7 @@ async function push(){
 // 1탄(저화질 96마리)이 있던 저장: 사라진 카드는 판매가로 돌려주고, 안 뜯은 팩은 새 부엉이로 바꾼다
 let refund=null;
 function migrate(){
- S.lv??={};S.best??={};S.grading??=[];S.slabs??=[];S.box??=null;
+ S.lv??={};S.best??={};S.deck??=[];S.wins??={};S.gift??=[];S.grading??=[];S.slabs??=[];S.box??=null;
  if(S.v>=5)return;
  if(S.v===4){
   const up=id=>/^[bp](401|406|409|412|413|418|421|424)$/.test(id)?(id[0]==='b'?'s':'h')+id.slice(1):id;let n=0;
@@ -637,7 +672,8 @@ function draw(){
    return `<article data-p="${p.id}"><button class="art" data-do="buy" aria-label="${p.name} 사기" ${ok?'':'disabled'}><img src="img/pack-${p.id}.webp" alt="" draggable="false"></button><h2>${p.name} <span class="lv">Lv.${l}</span></h2><p>${p.t}</p><p style="flex:none">모은 카드 ${n}/${ids.length}</p><div class="bar"><i style="width:${n/ids.length*100}%"></i></div><button class="go" data-do="buy" ${ok?'':'disabled'}>한 팩 ${won(p.cost)}</button><div class="two"><button data-do="box" ${!S.box&&S.gold>=p.cost*BOX?'':'disabled'}>박스 ${BOX}<br>${won(p.cost*BOX)}</button><button data-do="up" ${u&&S.gold>=u?'':'disabled'}>${u?'강화<br>'+won(u):'최고<br>레벨'}</button></div></article>`}).join('');
   A.innerHTML=(S.box?btn('toCrate',`상자에 남은 ${S.box.left.length}팩 뜯기`,'go'):'')+(S.gold<PACK?btn('toGame','사천성으로 돈 벌기','go'):'')+(S.gold<PACK&&v?btn('dup',`겹친 카드 팔기 +${won(v)}`):'');
   if($('toCrate'))$('toCrate').onclick=()=>{phase=home();draw()};
-  if($('toGame'))$('toGame').onclick=()=>$('navGame').click();
+  $('shelf').style.order=S.gift.length||S.gold<PACK?1:0;if(S.gift.length){H.textContent='선물 팩이 도착했어요!';A.insertAdjacentHTML('afterbegin',btn('toGift',`선물 팩 뜯기 · ${S.gift.length}개`,'go'));$('toGift').onclick=()=>{const p=packOf(S.gift.shift()),x=rollPack(p);S.pk=p.id;S.god=x.god;if(x.god)S.gods=(S.gods||0)+1;S.pending=x.p;S.packs++;save();phase='pack';draw()}}
+  if($('toGame'))$('toGame').onclick=()=>{mode='tiles';$('navGame').click()};
   if($('dup'))$('dup').onclick=()=>{sellDups();draw()};
   const on=$('shelf').querySelector(`[data-p="${S.pk}"]`);$('shelf').scrollLeft=on.offsetLeft-$('shelf').offsetLeft-($('shelf').clientWidth-on.offsetWidth)/2;
  }
@@ -809,6 +845,138 @@ function openMail(i){ // 봉인 스티커를 옆으로 떼면 등급이 나온�
 $('mail').onclick=e=>{const b=e.target.closest('button');if(b)openMail(+b.dataset.i)};
 $('case').onclick=e=>{const b=e.target.closest('button');if(b){openSlab(+b.dataset.i);$('dlgSlab').showModal()}};
 
+/* ───────── 카드 대결 ─────────
+   능력치는 등급 기본값 + 캐릭터 성향으로 정해진다. 홀로는 체력 +2, 감정 9등급은 +1/+2, 10등급은 +2/+4 */
+const ATTR={star:{n:'별밤',c:'#6f55c0'},frost:{n:'서리',c:'#3f7fae'},garden:{n:'정원',c:'#b04a6e'},alley:{n:'골목',c:'#3b8467'},bird:{n:'깃털',c:'#b5761d'}};
+const BEATS={star:'frost',frost:'garden',garden:'alley',alley:'bird',bird:'star'}; // 앞이 뒤에게 1.5배
+const BASE={C:[3,10,1],R:[4,12,2],SR:[5,14,3],SSR:[6,17,4],UR:[7,20,5]}; // 공격, 체력, 덱 비용
+const FIERCE=new Set('03 06 08 09 11 202 204 206 208 210 302 307 308 311 317 321 323 401 402 408 410 413 415 422 424'.split(' ')); // 공격 +1, 체력 -3
+const STURDY=new Set('02 04 07 12 203 207 211 212 301 304 305 306 314 320 324 405 406 409 411 412 416 417 420'.split(' '));       // 공격 -1, 체력 +4
+const attrOf=id=>PACKS.find(p=>p.id!=='gold'&&(id[0]==='r'||id[0]==='q'?p.r:[...p.c,...(p.b||[])]).includes(id.slice(1))).id;
+const costOf=id=>BASE[rankOf(id)][2],rankOf=id=>CARDS[id].rk==='U'?'C':CARDS[id].rk;
+function unit(id,mine=true){
+ const n=id.slice(1);let [atk,hp]=BASE[rankOf(id)];if(FIERCE.has(n)){atk++;hp-=3}else if(STURDY.has(n)){atk--;hp+=4}
+ if(CARDS[id].rk==='U'||CARDS[id].holo)hp+=2;
+ const g=mine?Math.max(0,...S.slabs.filter(x=>x.id===id).map(x=>x.g)):0;if(g>=10){atk+=2;hp+=4}else if(g===9){atk++;hp+=2}
+ return{id,at:attrOf(id),atk,hp,max:hp,g};
+}
+const LIMIT=13,DECK=5,LENT=['c05','c06','c07','c10','c11'];
+const usable=()=>[...new Set([...Object.keys(S.inv).filter(have),...S.slabs.map(x=>x.id),...LENT])],who=id=>CARDS[id].img;
+const power=id=>{const u=unit(id);return u.atk*2.6+u.hp};
+function autoDeck(){ // 비용 안에서 가장 센 다섯 장
+ const by={};usable().sort((a,b)=>power(b)-power(a)).forEach(id=>{const L=by[costOf(id)]??=[];if(L.length<5&&!L.some(x=>who(x)===who(id)))L.push(id)});
+ let best=null,bp=-1;(function go(c,left,pts,list,p){if(!left){if(p>bp){bp=p;best=list}return}if(c>5)return;const L=by[c]||[];let q=p;for(let n=0;n<=Math.min(left,L.length)&&n*c<=pts;n++){if(n)q+=power(L[n-1]);go(c+1,left-n,pts-n*c,[...list,...L.slice(0,n)],q)}})(1,DECK,LIMIT,[],0);
+ return best.reverse();
+}
+function deck(){const ok=usable();S.deck=S.deck.filter(id=>ok.includes(id));return S.deck}
+const FOES=[
+ {n:'동네 참새단',t:'골목에서 제일 시끄러운 아이들',boss:'b403',d:['b403','c07','b411','c05','b407'],up:0,gold:500,gift:'bird'},
+ {n:'수리부엉이 파수대',t:'눈썹 때문에 늘 오해받는 야간 순찰대',boss:'r302',d:['r302','r307','c210','r314','c208'],up:0,gold:900,gift:'alley'},
+ {n:'장미 정원 악단',t:'연주가 끝나기 전에는 못 나간다',boss:'s205',d:['s205','r315','s07','s407','r309'],up:0,gold:1500,gift:'garden'},
+ {n:'만년설의 성',t:'문을 두드리는 손부터 얼어붙는다',boss:'s12',d:['s10','r312','s12','r320','s05'],up:1,gold:2500,gift:'frost'},
+ {n:'한밤의 마왕',t:'세계 정복은 내일부터라던 그분',boss:'s03',d:['s206','s201','s03','r308','r323'],up:2,gold:4000,gift:'gold'}];
+let mode='duel',B=null;
+const modes=()=>`<div class="modes"><button data-m="duel" aria-pressed="${mode==='duel'}">카드 대결</button><button data-m="tiles" aria-pressed="${mode==='tiles'}">사천성</button></div>`;
+const bindModes=()=>{$('arcade').querySelector('.modes').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.m;drawGame()}}};
+const chipA=at=>`<span class="at" style="--a:${ATTR[at].c}">${ATTR[at].n}</span>`;
+const fig=(u,x='')=>`${chipA(u.at)}${card(u.id)}${x}<span class="st"><span>공 ${u.atk}</span><span>체 ${u.hp}</span></span>`;
+const ring=()=>`<div class="ring">${Object.keys(BEATS).map(k=>`<i style="--a:${ATTR[k].c}">${ATTR[k].n}</i>▶`).join('')}<i style="--a:${ATTR.star.c}">별밤</i></div>`;
+function drawDuelMenu(){
+ const D=deck(),c=D.reduce((a,id)=>a+costOf(id),0),ok=D.length===DECK;
+ $('arcade').innerHTML=modes()+`<div class="duel"><div class="meter"><span>내 덱 ${D.length}/${DECK} · 비용 ${c}/${LIMIT}</span><span>${btn('dAuto','알아서 짜기')} ${btn('dEdit','직접 고르기')}</span></div>
+ <div class="deck">${Array.from({length:DECK},(_,i)=>D[i]?`<div class="fig">${fig(unit(D[i]))}</div>`:'<div class="void">빈칸</div>').join('')}</div>
+ <p>카드 세 장이 먼저 나가고, 쓰러지면 다음 카드가 나와요. 화살표 앞쪽 속성이 뒤쪽을 1.5배로 때려요.</p>${ring()}
+ <div class="foes">${FOES.map((f,i)=>{const open=!i||S.wins[i-1],w=S.wins[i]||0;return `<button data-i="${i}" ${open&&ok?'':'disabled'}><img src="img/${CARDS[f.boss].img}.webp" alt="" style="object-position:50% 20%"><span>${open?f.n:'???'}<small>${open?f.t:'앞의 상대를 이기면 만날 수 있어요'}<br>이기면 ${won(f.gold)}${w?` · ${w}번 이김`:` + ${packOf(f.gift).name}`}</small></span><em>${open?'대결':'잠김'}</em></button>`}).join('')}</div></div>`;
+ bindModes();$('dAuto').onclick=()=>{S.deck=autoDeck();save();sfx.slip();buzz('snap');drawGame()};$('dEdit').onclick=()=>{kind='';more=36;drawPool();$('dlgDeck').showModal()};
+ $('arcade').querySelector('.foes').onclick=e=>{const b=e.target.closest('button');if(b)startFight(+b.dataset.i)};
+}
+let kind='',more=36;
+function drawPool(){
+ const D=deck(),c=D.reduce((a,id)=>a+costOf(id),0);$('deckT').textContent=`${D.length}/${DECK}장 · 비용 ${c}/${LIMIT}`;
+ $('kinds').innerHTML=[['','전체'],...Object.entries(ATTR).map(([k,a])=>[k,a.n])].map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===kind}">${n}</button>`).join('');
+ const L=usable().filter(id=>!kind||attrOf(id)===kind).sort((a,b)=>D.includes(b)-D.includes(a)||power(b)-power(a));
+ $('pool').innerHTML=L.slice(0,more).map(id=>{const on=D.includes(id),no=!on&&(D.length>=DECK||c+costOf(id)>LIMIT||D.some(x=>who(x)===who(id)));return `<button class="fig" data-id="${id}" aria-pressed="${on}" ${no?'disabled':''} aria-label="${CARDS[id].name}">${fig(unit(id))}<span style="font-size:14px;color:var(--soft)">비용 ${costOf(id)}${have(id)||S.slabs.some(x=>x.id===id)?'':' · 빌린 카드'}</span></button>`}).join('');
+ $('poolMore').innerHTML=L.length>more?btn('poolBtn',`더 보기 (${L.length-more}장)`):'';if($('poolBtn'))$('poolBtn').onclick=()=>{more+=36;drawPool()};
+}
+$('kinds').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.dataset.k;more=36;drawPool()}};
+$('pool').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id,i=S.deck.indexOf(id);i>=0?S.deck.splice(i,1):S.deck.push(id);save();sfx.card();buzz('tick');const y=$('dlgDeck').scrollTop;drawPool();$('dlgDeck').scrollTop=y};
+$('deckOk').onclick=()=>$('dlgDeck').close();$('dlgDeck').addEventListener('close',()=>{if(view==='game')drawGame()});
+
+/* 규칙: 번갈아 한 번씩 때린다. 방금 때린 카드는 한 번 쉰다. 맞고 살아남으면 공격력 절반으로 반격한다 */
+const adv=(a,b)=>BEATS[a.at]===b.at,hit=(a,b,hard)=>Math.ceil(a.atk*(adv(a,b)?1.5:1))+(hard?1:0),back=(a,b)=>Math.max(1,Math.floor(b.atk/2));
+const canHit=(L,u)=>!!u&&u.hp>0&&(!u.rest||L.filter(x=>x&&x.hp>0).length===1);
+function makeFight(i,ids){
+ const f=FOES[i],side=(ids,m)=>{const u=ids.map(id=>unit(id,m));if(!m)u.forEach(x=>{x.hp+=f.up;x.max+=f.up});return{line:u.slice(0,3),bench:u.slice(3)}};
+ return{i,me:side(ids,true),en:side(f.d,false),busy:false,sel:-1,over:null,say:'카드를 끌어다 상대에게 부딪치세요'};
+}
+function strike(X,Y,a,b,hard){ // 결과만 계산한다
+ const A=X.line[a],D=Y.line[b],n=hit(A,D,hard),was=D.hp;D.hp=Math.max(0,D.hp-n);let r=0;if(D.hp>0){r=back(A,D);A.hp=Math.max(0,A.hp-r)}
+ X.line.forEach(u=>{if(u)u.rest=false});A.rest=true;return{n,r,good:adv(A,D),killed:was>0&&!D.hp,lost:!A.hp};
+}
+const refill=X=>{const inn=[];X.line.forEach((u,i)=>{if(u&&u.hp<=0){X.line[i]=X.bench.shift()||null;if(X.line[i])inn.push(i)}});return inn};
+const gone=X=>X.line.every(u=>!u);
+function think(X,Y,lv){ // 상대의 선택: 쓰러뜨리기 > 상성 > 큰 피해. 낮은 단계는 자주 대충 고른다
+ const m=[];X.line.forEach((u,a)=>{if(canHit(X.line,u))Y.line.forEach((t,b)=>{if(t){const n=hit(u,t);m.push([a,b,(n>=t.hp?20+t.atk*2:0)+Math.min(n,t.hp)-(n>=t.hp?0:back(u,t)*(back(u,t)>=u.hp?6:.7))])}})});
+ if(Math.random()<[.7,.45,.2,.08,0][lv])return m[Math.random()*m.length|0];return m.sort((p,q)=>q[2]-p[2])[0];
+}
+function startFight(i){B=makeFight(i,S.deck);sfx.slip();buzz('rip');drawGame();scrollTo(0,0)}
+const sleep=t=>new Promise(r=>setTimeout(r,t));
+const figEl=(side,i)=>$(side).children[i];
+function drawFight(inn={}){
+ if(!$('fight')||!inn.keep){
+  $('arcade').innerHTML=`<div id="fight"><div class="wait" id="wEn"></div><div class="side" id="foe"></div><div id="say" aria-live="polite"></div><div class="side" id="mine"></div><div class="wait" id="wMe"></div><div class="row" style="margin:4px auto 0">${btn('giveUp','포기하기')}</div></div>`;
+  $('giveUp').onclick=()=>{if(B.over)return;if($('giveUp').dataset.sure){B=null;drawGame()}else{$('giveUp').dataset.sure=1;$('giveUp').textContent='정말 포기할까요?'}};
+  bindFight();
+ }
+ const row=(X,mine,k)=>X.line.map((u,i)=>u?`<div class="fig ${mine&&!canHit(X.line,u)?'rest':''} ${inn[k]?.includes(i)?'enter':''}" data-i="${i}" style="--from:${mine?50:-50}px" ${mine?'role="button" tabindex="0"':'role="button"'} aria-label="${CARDS[u.id].name} 공격 ${u.atk} 체력 ${u.hp}">${fig(u,`<div class="hpb"><i class="${u.hp<=u.max*.35?'low':''}" style="width:${u.hp/u.max*100}%"></i></div>`)}</div>`:'<div></div>').join('');
+ $('foe').innerHTML=row(B.en,false,'en');$('mine').innerHTML=row(B.me,true,'me');$('say').textContent=B.say;
+ const w=(X,t)=>`${t} ${X.bench.length?'<i></i>'.repeat(X.bench.length):'없음'}`;$('wEn').innerHTML=w(B.en,FOES[B.i].n+' · 뒤에 남은 카드');$('wMe').innerHTML=w(B.me,'내 뒤에 남은 카드');
+ if(B.over)endFight();
+}
+const pop=(e,t)=>{e.insertAdjacentHTML('beforeend',`<span class="dmg">${t}</span>`);setTimeout(()=>e.querySelector('.dmg')?.remove(),840)};
+async function act(mine,a,b,hard,moved){
+ const F=B,X=mine?F.me:F.en,Y=mine?F.en:F.me,A=figEl(mine?'mine':'foe',a),D=figEl(mine?'foe':'mine',b),an=CARDS[X.line[a].id].name,dn=CARDS[Y.line[b].id].name;
+ F.busy=true;F.sel=-1;const ra=A.getBoundingClientRect(),rd=D.getBoundingClientRect(),m=new DOMMatrix(getComputedStyle(A).transform);
+ A.classList.remove('hold','sel');A.style.zIndex=20;
+ if(!moved){A.style.transform=`translateY(${mine?16:-16}px) scale(1.06)`;await sleep(170)}
+ A.style.transition='transform .11s ease-in';A.style.transform=`translate(${m.e+rd.left-ra.left}px,${m.f+rd.top-ra.top+(mine?rd.height*.45:-rd.height*.45)}px) rotate(${mine?-6:6}deg)`;await sleep(110);
+ if(B!==F)return;
+ const k=strike(X,Y,a,b,hard);sfx.stamp();if(k.good||hard)sfx.tear();buzz(k.killed?'SSR':k.good||hard?'stamp':'snap');
+ D.classList.add('hurt');pop(D,'-'+k.n);if(k.good||k.killed||hard)shakeFight();
+ A.style.transition='';A.style.transform='';if(k.r){pop(A,'-'+k.r)}
+ F.say=k.killed?`${an}, ${dn}을(를) 쓰러뜨렸다!`:`${an}의 ${hard?'강타! ':k.good?'상성 공격! ':'공격. '}${dn}의 반격 ${k.r}`;F.say=F.say.replace(/(.)을\(를\)/,(_,c)=>c+((c.charCodeAt(0)-44032)%28?'을':'를'));$('say').textContent=F.say;
+ await sleep(330);if(B!==F)return;
+ if(k.killed){D.classList.add('dead');sfx.slip()}if(k.lost)A.classList.add('dead');await sleep(k.killed||k.lost?300:130);if(B!==F)return;
+ const me=refill(F.me),en=refill(F.en);
+ if(gone(F.en)||gone(F.me)){F.over=gone(F.en)?'win':'lose';drawFight({keep:1});return}
+ drawFight({keep:1,me,en});
+ if(mine){await sleep(620);if(B!==F)return;const t=think(F.en,F.me,F.i);await act(false,t[0],t[1],false)}
+ else{F.busy=false}
+}
+function shakeFight(){const t=$('fight');t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}
+function endFight(){
+ const f=FOES[B.i],win=B.over==='win';let t;
+ if(!B.paid){B.paid=true;if(win){const first=!S.wins[B.i];S.wins[B.i]=(S.wins[B.i]||0)+1;S.gold+=f.gold;if(first)S.gift.push(f.gift);B.first=first}else S.gold+=100;save();showGold();if(win){sfx.UR();buzz('UR')}else{sfx.stamp();buzz('no')}}
+ t=win?`${won(f.gold)}을 벌었어요${B.first?`<br>첫 승리 선물: ${packOf(f.gift).name}`:''}`:'위로금 100원을 받았어요. 카드는 그대로예요';
+ const i=B.i;$('fight').innerHTML=`<div id="veil" class="end"><b>${win?'이겼어요!':'졌어요...'}</b><span>${t}</span>${win&&B.first?btn('fGift','선물 팩 뜯으러 가기','go'):btn('fAgain','한 판 더','go')}${btn('fMenu','돌아가기')}</div>`;
+ if($('fGift'))$('fGift').onclick=()=>{B=null;view='shop';if(['shop','crate','box'].includes(phase))phase='shop';draw()};
+ if($('fAgain'))$('fAgain').onclick=()=>startFight(i);$('fMenu').onclick=()=>{B=null;drawGame()};
+}
+function bindFight(){
+ const M=$('mine'),E=$('foe');let g=null;
+ const guess=(a,b)=>{E.querySelectorAll('.aim').forEach(x=>x.classList.remove('aim'));E.querySelectorAll('.guess').forEach(x=>x.remove());if(b<0)return;const A=B.me.line[a],D=B.en.line[b],n=hit(A,D),e=E.children[b];e.classList.add('aim');e.insertAdjacentHTML('beforeend',`<span class="guess">-${n}${n>=D.hp?'<br>쓰러뜨림':adv(A,D)?'<br>상성!':''}</span>`)};
+ const over=(x,y)=>{let best=-1,bd=1e9;[...E.children].forEach((e,i)=>{if(!B.en.line[i])return;const r=e.getBoundingClientRect(),d=Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2);if(d<r.width*.85&&d<bd){bd=d;best=i}});return best};
+ M.onpointerdown=e=>{const c=e.target.closest('.fig');if(!c||B.busy||g)return;const a=+c.dataset.i;if(!canHit(B.me.line,B.me.line[a])){$('say').textContent='방금 때린 카드는 한 번 쉬어야 해요';buzz('no');return}
+  const r=c.getBoundingClientRect();g={c,a,x:e.clientX,y:e.clientY,cx:r.left+r.width/2,cy:r.top+r.height/2,b:-1,tr:[]};try{c.setPointerCapture(e.pointerId)}catch{}c.classList.add('hold');buzz('grab');sfx.card()};
+ M.onpointermove=e=>{if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;g.d=Math.hypot(dx,dy);g.c.style.transform=`translate(${dx}px,${dy}px) scale(1.05) rotate(${Math.max(-10,Math.min(10,dx/18))}deg)`;g.tr.push([performance.now(),e.clientX,e.clientY]);if(g.tr.length>12)g.tr.shift();
+  const b=over(g.cx+dx,g.cy+dy);if(b!==g.b){g.b=b;guess(g.a,b);if(b>=0)buzz('near')}};
+ M.onpointerup=M.onpointercancel=e=>{if(!g)return;const q=g;g=null;guess(0,-1);q.c.classList.remove('hold');
+  if(e.type==='pointerup'&&q.b>=0){const n=performance.now(),t=q.tr.filter(p=>n-p[0]<110),v=t.length>1?Math.hypot(t.at(-1)[1]-t[0][1],t.at(-1)[2]-t[0][2])/Math.max(16,t.at(-1)[0]-t[0][0]):0;return act(true,q.a,q.b,v>1.1,true)}
+  q.c.style.transform='';if(e.type==='pointerup'&&(q.d||0)<8){M.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));B.sel=B.sel===q.a?-1:q.a;if(B.sel>=0){q.c.classList.add('sel');$('say').textContent='때릴 상대를 누르거나, 끌어다 부딪치세요'}}};
+ M.onkeydown=e=>{if(e.key!=='Enter'&&e.key!==' ')return;const c=e.target.closest('.fig');if(c&&!B.busy&&canHit(B.me.line,B.me.line[+c.dataset.i])){e.preventDefault();M.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));B.sel=+c.dataset.i;c.classList.add('sel')}};
+ E.onclick=e=>{const c=e.target.closest('.fig');if(c&&B.sel>=0&&!B.busy)act(true,B.sel,+c.dataset.i,false,false)};
+}
+
 /* ───────── 사천성: 같은 그림 두 장을 꺾임 두 번 안에 이으면 사라지고 돈을 번다 ───────── */
 const LV={easy:{name:'쉬움',w:6,h:6,sec:90,pair:20,clear:300,per:3},mid:{name:'보통',w:7,h:8,sec:180,pair:30,clear:1000,per:6},hard:{name:'어려움',w:8,h:10,sec:300,pair:45,clear:2500,per:10}};
 const RATE={C:1,R:1.5,SR:2,SSR:3,UR:5};
@@ -844,9 +1012,11 @@ function findPair(){const by={};G.c.forEach((x,i)=>{if(x)(by[x]??=[]).push(i)});
 const mmss=t=>`${t/60|0}:${String(Math.ceil(t)%60).padStart(2,'0')}`;
 function drawGame(){
  const A=$('arcade');
+ if(B)return drawFight();
+ if(!G&&mode==='duel')return drawDuelMenu();
  if(!G){
-  A.innerHTML=`<h2>사천성</h2><p>같은 그림 두 장을 누르세요. 두 번 이하로 꺾이는 길로 이어지면 사라지고 돈을 벌어요. 모은 카드가 패로 나오고, 등급이 높을수록 많이 벌어요.</p><div id="levels">${Object.entries(LV).map(([k,L])=>`<button data-k="${k}"><b>${L.name}</b><span class="mini" style="grid-template-columns:repeat(${L.w},13px)">${'<i></i>'.repeat(L.w*3)}</span><span>${L.w*L.h/2}쌍 · ${mmss(L.sec)}<br>다 맞추면 +${won(L.clear)}${S.best[k]?`<br>최고 기록 ${mmss(S.best[k])}`:''}</span><em>시작</em></button>`).join('')}</div>`;
-  A.querySelector('#levels').onclick=e=>{const b=e.target.closest('button');if(b)newGame(b.dataset.k)};return}
+  A.innerHTML=modes()+`<h2>사천성</h2><p>같은 그림 두 장을 누르세요. 두 번 이하로 꺾이는 길로 이어지면 사라지고 돈을 벌어요. 모은 카드가 패로 나오고, 등급이 높을수록 많이 벌어요.</p><div id="levels">${Object.entries(LV).map(([k,L])=>`<button data-k="${k}"><b>${L.name}</b><span class="mini" style="grid-template-columns:repeat(${L.w},13px)">${'<i></i>'.repeat(L.w*3)}</span><span>${L.w*L.h/2}쌍 · ${mmss(L.sec)}<br>다 맞추면 +${won(L.clear)}${S.best[k]?`<br>최고 기록 ${mmss(S.best[k])}`:''}</span><em>시작</em></button>`).join('')}</div>`;
+  bindModes();A.querySelector('#levels').onclick=e=>{const b=e.target.closest('button');if(b)newGame(b.dataset.k)};return}
  const {w,h}=G.L;
  A.innerHTML=`<div id="hud"><div class="time"><i></i></div><span id="clock"></span><span id="won"></span><span id="combo"></span></div><div id="board" style="grid-template-columns:repeat(${w},var(--t))">${G.c.map((id,i)=>{const c=id&&CARDS[id],p=id&&id[0]==='s';return `<button class="tile ${c?c.rk:'gone'}" data-i="${i}" ${p?`style="--op:${id[1]==='4'?'50% 12%':'45% 30%'}"`:''} aria-label="${c?c.name:'빈칸'}">${c?`<img src="img/${c.img}.webp" alt="" draggable="false">`:''}</button>`}).join('')}<svg></svg></div><div class="row" style="margin:0">${btn('gTip','')}${btn('gMix','')}${btn('gQuit','그만하기')}</div>`;
  fit();hud();$('board').onclick=e=>{const b=e.target.closest('.tile');if(b)tap(+b.dataset.i)};
@@ -945,6 +1115,7 @@ $('sellDup').onclick=()=>{sellDups();draw()};
 $('slots').onclick=e=>{const b=e.target.closest('.slot');if(b){show(b.dataset.id);$('dlgCard').showModal()}};
 function show(id){
  const c=CARDS[id],n=have(id);$('big').innerHTML=card(id);$('cName').textContent=c.name;$('cText').textContent=c.t;
+ {const u=unit(id);$('cText').textContent+=` 〔${ATTR[u.at].n} · 공격 ${u.atk} · 체력 ${u.hp}〕`}
  $('cCount').textContent=`${c.no} · ${n}장 있음 · 한 장 ${won(price(id))}`+('csrb'.includes(id[0])?` · 홀로 ${have(holoOf(id))?'있음':'없음'}`:'');
  $('cActs').innerHTML=btn('sell1',n===1?'마지막 한 장 팔기':'한 장 팔기')+(n>1?btn('grade1','한 장 감정 -'+won(fee(id))):'')+btn('closeC','닫기');
  if(n>1){$('grade1').disabled=S.gold<fee(id);$('grade1').onclick=()=>{S.inv[id]--;S.gold-=fee(id);S.grading.push({id,g:gradeOf(.5),left:WAIT});save();sfx.card();buzz('up');toast('감정소로 보냈어요');show(id);draw()}}
@@ -956,7 +1127,7 @@ function show(id){
 $('big').onpointermove=e=>{const r=$('big').getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
  $('big').style.transform=`perspective(700px) rotateY(${(x-.5)*26}deg) rotateX(${(.5-y)*22}deg)`;$('big').style.setProperty('--mx',x*100+'%');$('big').style.setProperty('--my',y*100+'%')};
 $('big').onpointerleave=()=>$('big').style.transform='';
-for(const d of ['dlgCard','dlgInfo','dlgMove','dlgSlab'])$(d).addEventListener('click',e=>{if(e.target===$(d))$(d).close()});
+for(const d of ['dlgCard','dlgInfo','dlgMove','dlgSlab','dlgDeck'])$(d).addEventListener('click',e=>{if(e.target===$(d))$(d).close()});
 
 $('navShop').onclick=()=>{if(view!=='shop'){view='shop';draw()}};
 $('navGame').onclick=()=>{if(phase==='load')return;view='game';draw()};
